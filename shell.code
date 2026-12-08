@@ -1,6 +1,68 @@
-a=10			#int a=10;
-b=$((a+10))		#int b = a + 10;
-c=$(ls -lah)		
-echo $a
-echo $b
-echo $c
+#declare -a a
+#
+#declare b
+#
+#b=10
+#
+#for ((i=0; i<10; i++))
+#do
+#if((i == 5))
+#then
+#    a[i]=$b
+#else
+#    a[i]=0
+#fi
+#done
+#
+#echo "${a[@]}"		#{}变量扩展语法，用来明确变量的边界 
+#			#[@]是表示获取数组中的所有元素
+
+#######################################################
+
+#declare -a a
+#declare b
+#
+#b=20
+#
+#for((i=0;i<10;i++))
+#do
+#if((i%2==0))
+#then
+#	a[i]=$b;
+#else
+#	a[i]=$i;
+#fi
+#done
+#
+#for((i=0;i<10;i++))
+#do
+#echo -n "a[$i]="
+#echo ${a[$i]}
+#done
+#
+######################################################
+
+declare -a a
+declare sum
+
+for((i=0;i<10;i++))
+do
+if((i%2==0))
+then
+	a[i]=20
+else
+	a[i]=$(($i*2))
+fi
+done
+
+for((i=0;i<10;i++))
+do
+	sum=$(($sum+${a[i]}))
+	echo -n "a[$i]="
+	echo ${a[$i]}
+done
+
+echo -n "sum = "
+echo $sum
+
+
