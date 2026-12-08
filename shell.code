@@ -1,6 +1,14 @@
-a=10			#int a=10;
-b=$((a+10))		#int b = a + 10;
-c=$(ls -lah)		
-echo $a
-echo $b
-echo $c
+declare -i a=10
+declare -n p
+declare -a arr=(0 1 2 3 4 5)
+
+p=a
+
+
+p=200
+
+echo -n "p的值是：$p"
+echo ""
+echo "arr的第2个值是：${arr[2]}"
+
+
